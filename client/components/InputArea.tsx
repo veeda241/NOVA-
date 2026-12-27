@@ -93,14 +93,14 @@ export const InputArea: React.FC<InputAreaProps> = ({ onSendMessage, isLoading, 
                   ? 'text-red-500 bg-red-500/10 animate-pulse' 
                   : 'text-slate-400 hover:text-indigo-400 hover:bg-slate-700/50'
              } disabled:opacity-50`}
-             title="Analyze Voice Tone (RAVDESS)"
+             aria-label={isRecording ? "Stop recording" : "Start voice recording"} title="Analyze Voice Tone (RAVDESS)"
           >
             {isRecording ? <StopCircle size={20} /> : <Mic size={20} />}
           </button>
         </div>
 
         {/* Text Input */}
-        <textarea
+        <textarea aria-label="Message to NOVA"
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -112,7 +112,7 @@ export const InputArea: React.FC<InputAreaProps> = ({ onSendMessage, isLoading, 
 
         {/* Send Button */}
         <button
-          onClick={handleSend}
+          aria-label="Send message" onClick={handleSend}
           disabled={(!text.trim() && !isRecording) || isLoading}
           className={`p-3 rounded-xl mb-0.5 transition-all duration-200 ${
             text.trim() && !isLoading 
