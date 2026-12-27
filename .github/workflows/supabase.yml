@@ -1,0 +1,48 @@
+name: Supabase database
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    name: Supabase Local
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@v3.2.0
+        with:
+          version: 3.8.0
+      - name: Start a fresh local database and apply migrations
+        run: supabase db start
+      - name: Check Supabase roles and authentication helpers
+        run: |
+          psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -v ON_ERROR_STOP=1 <<'SQL'
+          BEGIN;
+          SET LOCAL ROLE anon;
+          DO $$ BEGIN
+            IF auth.uid() IS NOT NULL THEN
+              RAISE EXCEPTION 'Expected anonymous session';
+            END IF;
+          END $$;
+          SET LOCAL ROLE authenticated;
+          SET LOCAL request.jwt.claim.sub = '00000000-0000-4000-8000-000000000001';
+          DO $$ BEGIN
+            IF auth.uid() IS DISTINCT FROM '00000000-0000-4000-8000-000000000001'::uuid THEN
+              RAISE EXCEPTION 'Expected authenticated user ID';
+            END IF;
+          END $$;
+          ROLLBACK;
+          SQL
+      - name: Lint the application schema
+        run: supabase db lint --local --schema public --fail-on error
