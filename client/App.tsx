@@ -302,7 +302,7 @@ const App: React.FC = () => {
         {/* Mobile Header Toggle - Hide on onboarding */}
         {view !== 'onboarding' && (
             <div className="md:hidden p-4 border-b border-slate-800 bg-slate-900 flex items-center justify-between z-10">
-            <button onClick={() => setIsSidebarOpen(true)} className="p-2 -ml-2 text-slate-400">
+            <button aria-label="Open chat history" onClick={() => setIsSidebarOpen(true)} className="p-2 -ml-2 text-slate-400">
                 <Menu size={24} />
             </button>
             <span className="font-bold">NOVA</span>
@@ -315,7 +315,7 @@ const App: React.FC = () => {
              {view !== 'onboarding' && (
                  <header className="h-16 flex items-center justify-between px-6 border-b border-slate-800 bg-slate-900/80 backdrop-blur-md z-10 hidden md:flex">
                 <div className="flex items-center gap-4">
-                    <button onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)} className="p-2 -ml-2 text-slate-400 hover:text-white transition-colors">
+                    <button aria-label="Chat history" aria-expanded={!isSidebarCollapsed} onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)} className="p-2 -ml-2 text-slate-400 hover:text-white transition-colors">
                     <Menu size={24} />
                     </button>
                     <div>
