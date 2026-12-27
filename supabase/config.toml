@@ -1,0 +1,5 @@
+project_id = "nova"
+
+[db]
+port = 54322
+major_version = 17
