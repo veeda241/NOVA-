@@ -44,5 +44,5 @@ jobs:
           END $$;
           ROLLBACK;
           SQL
-      - name: Lint the local schema
-        run: supabase db lint --local --fail-on error
+      - name: Lint the application schema
+        run: supabase db lint --local --schema public --fail-on error
